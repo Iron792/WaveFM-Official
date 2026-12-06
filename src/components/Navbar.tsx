@@ -26,6 +26,7 @@ export function Navbar({
   downloadUrl,
 }: NavbarProps) {
   const [activeSection, setActiveSection] = useState<string>('');
+  const [isScrolled, setIsScrolled] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -55,8 +56,10 @@ export function Navbar({
     sections.forEach((sec) => observer.observe(sec));
 
     const handleScrollTop = () => {
+      setIsScrolled(window.scrollY > 12);
       if (window.scrollY < 260) setActiveSection('');
     };
+    handleScrollTop();
     window.addEventListener('scroll', handleScrollTop, { passive: true });
 
     return () => {
@@ -86,13 +89,15 @@ export function Navbar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 px-4 pt-4 sm:px-6">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <div
-          className="relative flex items-center justify-between gap-4 rounded-full border px-4 py-2.5 backdrop-blur-xl transition-colors sm:px-5"
+          className={`pointer-events-auto relative flex items-center justify-between gap-4 rounded-full border px-4 py-2.5 backdrop-blur-xl transition-all duration-200 sm:px-5 ${
+            isScrolled ? 'shadow-lg shadow-black/15' : ''
+          }`}
           style={{
             backgroundColor: 'var(--md-surface-glass)',
-            borderColor: 'var(--md-outline)',
+            borderColor: isScrolled ? 'var(--md-outline-strong)' : 'var(--md-outline)',
           }}
         >
           {/* Left: Wordmark */}
@@ -322,7 +327,7 @@ export function Navbar({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.98 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-2.5 overflow-hidden rounded-3xl border p-4 shadow-2xl backdrop-blur-xl md:hidden"
+              className="pointer-events-auto mt-2.5 overflow-hidden rounded-3xl border p-4 shadow-2xl backdrop-blur-xl md:hidden"
               style={{
                 backgroundColor: 'var(--md-surface-elevated)',
                 borderColor: 'var(--md-outline-strong)',

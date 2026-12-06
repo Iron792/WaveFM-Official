@@ -125,6 +125,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
   font-family: var(--font-sans);
   background-color: var(--md-surface);
   color: var(--md-on-surface);

@@ -93,7 +93,7 @@ export default function App() {
           downloadUrl={release.downloadUrl}
         />
 
-        <main id="main-content" className="relative z-10">
+        <main id="main-content" className="relative z-10 pt-20">
           <HeroSection
             versionTag={release.tagName}
             downloadUrl={release.downloadUrl}
