@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Star } from 'lucide-react';
+import { ArrowUpRight, Globe, Star } from 'lucide-react';
 import { LINKS } from '../data/wavefm';
 import { AndroidIcon } from './Icons';
 
@@ -56,33 +56,51 @@ export function FooterSection({ downloadUrl }: FooterSectionProps) {
             just Indian airwaves and offline FM done right.
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-            <a
-              href={downloadUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex whitespace-nowrap shrink-0 items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
-              style={{
-                backgroundColor: 'var(--md-btn-solid-bg)',
-                color: 'var(--md-btn-solid-text)',
-              }}
-            >
-              <AndroidIcon className="h-4 w-4" />
-              Download APK
-            </a>
+          <div className="mt-9 flex flex-col items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href={downloadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+                style={{
+                  backgroundColor: 'var(--md-btn-solid-bg)',
+                  color: 'var(--md-btn-solid-text)',
+                }}
+              >
+                <AndroidIcon className="h-4 w-4" />
+                Download APK
+              </a>
+
+              <a
+                href={LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+                style={{
+                  borderColor: 'var(--md-outline-strong)',
+                  color: 'var(--md-on-surface)',
+                }}
+              >
+                <Star className="h-4 w-4" />
+                Star on GitHub
+              </a>
+            </div>
 
             <a
-              href={LINKS.github}
+              href={LINKS.webApp}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex whitespace-nowrap shrink-0 items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+              className="inline-flex whitespace-nowrap shrink-0 items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold transition-all hover:brightness-110 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
               style={{
-                borderColor: 'var(--md-outline-strong)',
-                color: 'var(--md-on-surface)',
+                backgroundColor: 'var(--md-primary-container)',
+                borderColor: 'var(--md-primary-border)',
+                color: 'var(--md-primary)',
               }}
             >
-              <Star className="h-4 w-4" />
-              Star on GitHub
+              <Globe className="h-4 w-4" />
+              Try Web App
+              <ArrowUpRight className="h-4 w-4 opacity-80" />
             </a>
           </div>
         </motion.div>

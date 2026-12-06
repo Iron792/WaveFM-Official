@@ -351,6 +351,7 @@ export const LINKS = {
   github: 'https://github.com/iron792/WaveFM',
   releases: 'https://github.com/iron792/WaveFM/releases',
   latestReleaseApi: 'https://api.github.com/repos/iron792/WaveFM/releases/latest',
+  webApp: 'https://wavefm.vercel.app',
   telegram: 'https://t.me/dev_iron7',
   coffee: 'https://razorpay.me/@iron7',
   author: 'https://iron7.me/',
