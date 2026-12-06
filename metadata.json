@@ -1,0 +1,6 @@
+{
+  "name": "WaveFM — Open-Source Android Radio",
+  "description": "Online Indian radio across all states, offline 3.5mm FM hardware support, and Material 3 craft—in an ultra-lightweight open-source Android APK.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Light Mode Surface Tokens (Material 3–inspired editorial neutral) */
+  --md-surface: #F7F7F9;
+  --md-surface-elevated: #FFFFFF;
+  --md-surface-container: #EFEFF3;
+  --md-surface-container-strong: #E4E4EC;
+  --md-surface-glass: rgba(255, 255, 255, 0.78);
+  --md-outline: rgba(15, 18, 28, 0.10);
+  --md-outline-strong: rgba(15, 18, 28, 0.18);
+
+  --md-on-surface: #0D1017;
+  --md-on-surface-muted: #4A5162;
+  --md-on-surface-subtle: #6E7689;
+
+  --md-btn-solid-bg: #0D1017;
+  --md-btn-solid-text: #FFFFFF;
+  --md-btn-solid-hover: #1D2230;
+
+  /* Default Light Palette: Crimson */
+  --md-primary: #D9264B;
+  --md-primary-rgb: 217, 38, 75;
+  --md-primary-container: rgba(217, 38, 75, 0.11);
+  --md-primary-border: rgba(217, 38, 75, 0.28);
+  --md-on-primary: #FFFFFF;
+}
+
+.dark {
+  /* Dark / AMOLED-first Surface Tokens */
+  --md-surface: #06070A;
+  --md-surface-elevated: #0C0E14;
+  --md-surface-container: #10131B;
+  --md-surface-container-strong: #171B26;
+  --md-surface-glass: rgba(10, 12, 18, 0.74);
+  --md-outline: rgba(255, 255, 255, 0.085);
+  --md-outline-strong: rgba(255, 255, 255, 0.16);
+
+  --md-on-surface: #F3F5FA;
+  --md-on-surface-muted: #9BA3B5;
+  --md-on-surface-subtle: #737B8E;
+
+  --md-btn-solid-bg: #F3F5FA;
+  --md-btn-solid-text: #06070A;
+  --md-btn-solid-hover: #FFFFFF;
+
+  /* Default Dark Palette: Crimson */
+  --md-primary: #FF4D6D;
+  --md-primary-rgb: 255, 77, 109;
+  --md-primary-container: rgba(255, 77, 109, 0.14);
+  --md-primary-border: rgba(255, 77, 109, 0.34);
+  --md-on-primary: #0A0608;
+}
+
+/* Accent Color Palettes */
+[data-palette="crimson"] {
+  --md-primary: #D9264B;
+  --md-primary-rgb: 217, 38, 75;
+  --md-primary-container: rgba(217, 38, 75, 0.11);
+  --md-primary-border: rgba(217, 38, 75, 0.28);
+}
+.dark[data-palette="crimson"] {
+  --md-primary: #FF4D6D;
+  --md-primary-rgb: 255, 77, 109;
+  --md-primary-container: rgba(255, 77, 109, 0.15);
+  --md-primary-border: rgba(255, 77, 109, 0.35);
+}
+
+[data-palette="emerald"] {
+  --md-primary: #059669;
+  --md-primary-rgb: 5, 150, 105;
+  --md-primary-container: rgba(5, 150, 105, 0.11);
+  --md-primary-border: rgba(5, 150, 105, 0.28);
+}
+.dark[data-palette="emerald"] {
+  --md-primary: #34D399;
+  --md-primary-rgb: 52, 211, 153;
+  --md-primary-container: rgba(52, 211, 153, 0.14);
+  --md-primary-border: rgba(52, 211, 153, 0.34);
+}
+
+[data-palette="cobalt"] {
+  --md-primary: #2563EB;
+  --md-primary-rgb: 37, 99, 235;
+  --md-primary-container: rgba(37, 99, 235, 0.11);
+  --md-primary-border: rgba(37, 99, 235, 0.28);
+}
+.dark[data-palette="cobalt"] {
+  --md-primary: #60A5FA;
+  --md-primary-rgb: 96, 165, 250;
+  --md-primary-container: rgba(96, 165, 250, 0.15);
+  --md-primary-border: rgba(96, 165, 250, 0.36);
+}
+
+[data-palette="amber"] {
+  --md-primary: #C86D00;
+  --md-primary-rgb: 200, 109, 0;
+  --md-primary-container: rgba(200, 109, 0, 0.11);
+  --md-primary-border: rgba(200, 109, 0, 0.28);
+}
+.dark[data-palette="amber"] {
+  --md-primary: #FBBF24;
+  --md-primary-rgb: 251, 191, 36;
+  --md-primary-container: rgba(251, 191, 36, 0.14);
+  --md-primary-border: rgba(251, 191, 36, 0.34);
+}
+
+[data-palette="violet"] {
+  --md-primary: #6D28D9;
+  --md-primary-rgb: 109, 40, 217;
+  --md-primary-container: rgba(109, 40, 217, 0.11);
+  --md-primary-border: rgba(109, 40, 217, 0.28);
+}
+.dark[data-palette="violet"] {
+  --md-primary: #A78BFA;
+  --md-primary-rgb: 167, 139, 250;
+  --md-primary-container: rgba(167, 139, 250, 0.15);
+  --md-primary-border: rgba(167, 139, 250, 0.36);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--md-surface);
+  color: var(--md-on-surface);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--md-surface);
+  color: var(--md-on-surface);
+  overflow-x: clip;
+  transition: background-color 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.heading-tight {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+/* Custom Range Slider for Phone Mockup */
+input[type="range"].wave-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].wave-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 14px;
+  width: 14px;
+  border-radius: 9999px;
+  background: var(--md-primary);
+  box-shadow: 0 0 0 3px var(--md-primary-container);
+  margin-top: -5px;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].wave-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"].wave-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+/* Subtle Equalizer Animation */
+@keyframes wave-bar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-wave-bar {
+  transform-origin: bottom;
+  animation: wave-bar 0.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-wave-bar {
+    animation: none;
+    transform: scaleY(0.6);
+  }
+}
