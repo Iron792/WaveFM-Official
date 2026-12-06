@@ -95,12 +95,12 @@ export function HeroSection({ versionTag, downloadUrl }: HeroSectionProps) {
           </p>
 
           <div className="mt-9 flex flex-col items-start gap-3">
-            <div className="flex flex-wrap items-center gap-3.5">
+            <div className="flex flex-nowrap items-center gap-2.5 sm:gap-3.5">
               <a
                 href={downloadUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap shrink-0 items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-semibold transition-all hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-2 rounded-full px-4 py-3 text-[13px] font-semibold transition-all hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] sm:gap-2.5 sm:px-6 sm:py-3.5 sm:text-sm"
                 style={{
                   backgroundColor: 'var(--md-btn-solid-bg)',
                   color: 'var(--md-btn-solid-text)',
@@ -114,7 +114,7 @@ export function HeroSection({ versionTag, downloadUrl }: HeroSectionProps) {
                 href={LINKS.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex whitespace-nowrap shrink-0 items-center gap-2 rounded-full border px-6 py-3.5 text-sm font-semibold transition-colors hover:bg-[var(--md-surface-container)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)]"
+                className="inline-flex whitespace-nowrap shrink-0 items-center gap-1.5 rounded-full border px-4 py-3 text-[13px] font-semibold transition-colors hover:bg-[var(--md-surface-container)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--md-primary)] sm:gap-2 sm:px-6 sm:py-3.5 sm:text-sm"
                 style={{
                   borderColor: 'var(--md-outline-strong)',
                   color: 'var(--md-on-surface)',
